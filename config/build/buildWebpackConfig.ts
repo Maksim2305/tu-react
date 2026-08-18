@@ -15,7 +15,7 @@ export function buildWebpackConfig(config: BuildConfig): webpack.Configuration {
     module: {
       rules: buildLoaders(config),
     },
-    resolve: buildResolvers(),
+    resolve: buildResolvers(config),
     plugins: buildPlugins(config),
     output: {
       filename: "[name].[contenthash].js",
