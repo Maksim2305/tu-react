@@ -1,25 +1,26 @@
 import { classNames } from "@/shared/lib/classNames/classNames";
 import cls from "./ThemeSwitcher.module.scss";
-import { ButtonHTMLAttributes, FC } from "react";
-import { useTheme } from "@/app/provider/themeProvider";
-// import LightIcon from '@/shared/assets/icons/light-mode-svgrepo-com.svg';
-// import DarktIcon from '@/shared/assets/icons/dark-mode-svgrepo-com.svg';
+import { Theme, useTheme } from "@/app/provider/themeProvider";
+import LightIcon from '@/shared/assets/icons/light-mode-svgrepo-com.svg';
+import DarkIcon from '@/shared/assets/icons/dark-mode-svgrepo-com.svg';
+import { AppButton, AppButtonTheme } from "../AppButton/AppButton";
 
-interface ThemeSwitcherProps extends ButtonHTMLAttributes<HTMLButtonElement> {
+interface ThemeSwitcherProps {
   className?: string;
 }
 
-export const ThemeSwitcher: FC<ThemeSwitcherProps> = (props) => {
+export const ThemeSwitcher = (props: ThemeSwitcherProps) => {
   const { className } = props;
 
-  const { toggleTheme } = useTheme();
+  const { toggleTheme, theme } = useTheme();
 
   return (
-    <button
+    <AppButton
       className={classNames(cls.themeSwitcher, {}, [className])}
+      theme={AppButtonTheme.CLEAR}
       onClick={toggleTheme}
     >
-      Toggle
-    </button>
+      { theme === Theme.DARK ? <LightIcon /> : <DarkIcon />} 
+    </AppButton>
   );
 };

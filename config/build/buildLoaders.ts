@@ -3,6 +3,20 @@ import { RuleSetRule } from "webpack";
 import { BuildConfig } from "./types/config";
 
 export function buildLoaders({ isDev }: BuildConfig): RuleSetRule[] {
+  const svgLoader = {
+    test: /\.svg$/,
+    use: ["@svgr/webpack"],
+  };
+
+  const fileLoader = {
+    test: /\.(png|jpe?g|gif)$/i,
+    use: [
+      {
+        loader: "file-loader",
+      },
+    ],
+  };
+
   const tsLoader = {
     test: /\.tsx?$/,
     use: "ts-loader",
@@ -17,7 +31,8 @@ export function buildLoaders({ isDev }: BuildConfig): RuleSetRule[] {
         loader: "css-loader",
         options: {
           modules: {
-            auto: (resourcePath: string) => Boolean(resourcePath.includes(".module.")),
+            auto: (resourcePath: string) =>
+              Boolean(resourcePath.includes(".module.")),
             localIdentName: isDev
               ? "[path][name]__[local]--[hash:base64:5]"
               : "[hash:base64:8]",
@@ -28,5 +43,5 @@ export function buildLoaders({ isDev }: BuildConfig): RuleSetRule[] {
     ],
   };
 
-  return [tsLoader, cssLoaders];
+  return [tsLoader, cssLoaders, svgLoader, fileLoader];
 }
